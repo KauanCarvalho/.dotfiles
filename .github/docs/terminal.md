@@ -9,7 +9,7 @@ flowchart TD
     open([new zsh]) --> env[options, history, PATH, asdf shims]
     env --> plugins[clone missing plugins:<br/>TPM, completions, autosuggestions,<br/>syntax highlighting, pure]
     plugins --> local[source ~/.zsh_env and ~/.aliases]
-    local --> check{inside tmux or herdr?}
+    local --> check{inside tmux, herdr<br/>or VS Code terminal?}
     check -->|yes| prompt([pure prompt])
     check -->|no| has{herdr installed?}
     has -->|yes| herdr[start herdr]

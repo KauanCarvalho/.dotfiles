@@ -15,6 +15,9 @@ Reads `default-go-tools` (one Go module path per line, same idea as
 `asdf reshim golang` so the shims on `PATH` pick up the new binaries. Not run
 automatically by `setup.sh`.
 
+Every entry uses `@latest`, so each run updates the tools to their newest
+release.
+
 Requires the editor to inherit the shell's `PATH`: launch it from a terminal
 (`code .` / `cursor .`) that already sourced `zshrc` and its asdf shims.
 Launching from a desktop icon/dock skips that and `gopls` won't be found.

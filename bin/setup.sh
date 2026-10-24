@@ -60,6 +60,9 @@ install_configs() {
   mkdir -p "$CONFIG_DST"
 
   for path in "$CONFIG_SRC"/*; do
+    if [ "$(basename "$path")" = vscode ]; then
+      continue
+    fi
     install_config "$(basename "$path")"
   done
 }
@@ -207,27 +210,32 @@ install_cursor() {
 }
 
 install_cursor_editor() {
-  local vscode_src="$CONFIG_SRC/vscode"
-  local cursor_user="$HOME/.config/Cursor/User"
-
-  if [ ! -d "$vscode_src" ]; then
+  if [ ! -d "$CONFIG_SRC/vscode" ]; then
     echo "Skipping Cursor editor settings (VS Code config not found)"
     return
   fi
 
-  mkdir -p "$cursor_user"
+  link_editor_config "$HOME/.config/Cursor/User" settings.json keybindings.json
+}
 
-  for item in settings.json keybindings.json; do
+link_editor_config() {
+  local user_dir="$1"
+  shift
+  local vscode_src="$CONFIG_SRC/vscode"
+
+  mkdir -p "$user_dir"
+
+  for item in "$@"; do
     if [ ! -e "$vscode_src/$item" ]; then
       continue
     fi
-    link_dir_item "$vscode_src/$item" "$cursor_user/$item"
+    link_dir_item "$vscode_src/$item" "$user_dir/$item"
   done
 
   if [ -d "$vscode_src/snippets" ]; then
-    mkdir -p "$cursor_user/snippets"
+    mkdir -p "$user_dir/snippets"
     for path in "$vscode_src/snippets"/*; do
-      link_dir_item "$path" "$cursor_user/snippets/$(basename "$path")"
+      link_dir_item "$path" "$user_dir/snippets/$(basename "$path")"
     done
   fi
 }
@@ -241,8 +249,34 @@ install_vscode() {
     return
   fi
 
-  mkdir -p "$(dirname "$target")"
-  link_dir_item "$source" "$target"
+  migrate_vscode_user_dir "$source" "$target"
+  link_editor_config "$target" settings.json keybindings.json mcp.json
+}
+
+migrate_vscode_user_dir() {
+  local source="$1"
+  local target="$2"
+
+  if [ -L "$CONFIG_DST/vscode" ] && [ "$(readlink "$CONFIG_DST/vscode")" = "$source" ]; then
+    rm "$CONFIG_DST/vscode"
+  fi
+
+  if [ ! -L "$target" ] || [ "$(readlink "$target")" != "$source" ]; then
+    return
+  fi
+
+  echo "Migrating VS Code User dir from whole-dir symlink to per-item links"
+  rm "$target"
+  mkdir -p "$target"
+
+  for path in "$source"/* "$source"/.[!.]*; do
+    case "$(basename "$path")" in
+      .gitignore|settings.json|keybindings.json|extensions.txt|mcp.json|snippets)
+        continue
+        ;;
+    esac
+    mv "$path" "$target/"
+  done
 }
 
 clone_dotfiles() {

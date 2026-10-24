@@ -44,10 +44,10 @@ Safe to run multiple times. For each target:
 | Source | Target | Mode |
 |---|---|---|
 | `zshrc`, `aliases`, `asdfrc`, `default-gems`, `gemrc`, `gitattributes`, `gitconfig`, `gitignore`, `solargraph.yml` | `~/.<name>` | file |
-| `config/<name>` (kitty, nvim, vscode) | `~/.config/<name>` | whole dir |
+| `config/<name>` (kitty, nvim) | `~/.config/<name>` | whole dir |
 | `tmux/tmux.conf` | `~/.tmux.conf` | file |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` | file |
-| `config/vscode` | `~/.config/Code/User` | whole dir |
+| `config/vscode` settings, keybindings, mcp, snippets | `~/.config/Code/User/` | per item |
 | `ai/cursor/*`, `config/vscode` settings, keybindings, snippets | `~/.cursor/`, `~/.config/Cursor/User/` | per item |
 | `ai/claude/settings.json`, `CLAUDE.md`, `statusline-command.sh`, `commands/`, `agents/`, `skills/` | `~/.claude/` | per item |
 

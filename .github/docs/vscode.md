@@ -1,7 +1,17 @@
 # VS Code
 
-VS Code configuration is stored in `config/vscode` and linked to the expected
-location under `~/.config/Code/User`.
+VS Code configuration is stored in `config/vscode` and linked item by item
+into `~/.config/Code/User`: `settings.json`, `keybindings.json`, `mcp.json`
+and each file in `snippets/`. `~/.config/Code/User` is a real directory, so
+VS Code state (`History/`, `workspaceStorage/`, `globalStorage/`) stays out
+of the repo.
+
+`setup.sh` migrates the old whole-directory symlink: it replaces the link
+with a real directory and moves the state files into it. Close VS Code
+before running it.
+
+The terminal integrated in VS Code and Cursor (`TERM_PROGRAM=vscode`) does
+not start herdr or tmux.
 
 ## Extensions
 

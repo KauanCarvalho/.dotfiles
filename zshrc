@@ -105,7 +105,7 @@ fpath+=($HOME/.zsh/pure)
 fpath+=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions)
 
 # Multiplexer: herdr on top, tmux runs inside a herdr pane on demand.
-if [[ -z "$TMUX" && -z "$HERDR_ENV" ]]; then
+if [[ -z "$TMUX" && -z "$HERDR_ENV" && "$TERM_PROGRAM" != vscode ]]; then
   if command -v herdr >/dev/null; then
     herdr
   else
