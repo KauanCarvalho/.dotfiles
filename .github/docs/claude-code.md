@@ -25,6 +25,13 @@ for skills, each subfolder) gets its own symlink inside a real
 
 Plugins are managed via versioned lists and two helper scripts.
 
+```mermaid
+flowchart LR
+    lists[plugins.txt<br/>marketplaces.txt] -->|install-plugins.sh| machine[installed plugins]
+    locallists[~/.claude/*.local.txt] -->|install-plugins.sh| machine
+    machine -->|sync-plugins.sh| lists
+```
+
 Install plugins (dotfiles to machine):
 
 ```bash

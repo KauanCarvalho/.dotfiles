@@ -1,69 +1,50 @@
 # Dotfiles
 
-Personal dotfiles focused on a clean, keyboard-driven, terminal-first workflow.
+Personal dotfiles for a keyboard-driven, terminal-first workflow on Debian-based
+Linux. One repo keeps the home and work machines on the same setup.
 
-This repository contains my daily-use configuration for shell, editor, terminal
-and CLI tools. The goal is to keep everything minimal, readable and reproducible,
-without unnecessary abstractions or hidden automation.
+Everything here is public. Secrets and work-specific config live outside the
+repo, see [Local-only extras](docs/local-overrides.md).
+
+---
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    kitty[kitty] --> zsh[zsh]
+    zsh -->|outside herdr and tmux| herdr[herdr<br/>prefix C-b]
+    zsh -.->|herdr not installed| tmux
+    herdr --> ws1[workspace: work]
+    herdr --> ws2[workspace per repo]
+    ws1 --> tmux[tmux<br/>prefix C-a]
+    tmux --> apps[app sessions<br/>tmuxinator]
+    ws2 --> claude[claude panes]
+    ws2 --> shell[shell panes]
+```
+
+- kitty opens zsh. zsh starts herdr, or tmux when herdr is missing.
+- herdr holds one workspace per project and shows the state of each agent.
+- tmux runs inside a herdr pane for app sessions.
+- Claude runs in herdr panes, not inside tmux, so herdr can track it.
+
+Details: [Terminal](docs/terminal.md), [herdr](docs/herdr.md) and [Keys](docs/keys.md).
 
 ---
 
 ## What's included
 
-### Shell
+| Area | Tools | Doc |
+|---|---|---|
+| Shell | zsh, pure prompt, aliases, autosuggestions, syntax highlighting | [Terminal](docs/terminal.md) |
+| Terminal | kitty, Dracula theme | [Terminal](docs/terminal.md) |
+| Multiplexer | herdr on top, tmux inside | [herdr](docs/herdr.md), [Terminal](docs/terminal.md) |
+| Editors | VS Code (daily), Neovim (quick edits, commits, conflicts), Cursor | [VS Code](docs/vscode.md), [Cursor](docs/cursor.md) |
+| AI | Claude Code, Cursor, shared `AGENTS.md` and MCP servers | [Claude Code](docs/claude-code.md), [AI shared](docs/ai-shared.md) |
+| Languages | Ruby (gems), Go (gopls, dlv, golangci-lint), asdf | [Go tooling](docs/go-tooling.md) |
+| Snippets | fzf picker inside tmux | [Terminal](docs/terminal.md#snippets) |
 
-- zsh configuration
-- aliases and environment defaults
-
-### Editors
-
-- **Neovim**: Lua-based config, no LSP setup. Used for small edits, git
-  conflict resolution and commits, not as a full IDE. VS Code is the daily
-  editor.
-- **[VS Code](docs/vscode.md)**: settings, keybindings, snippets, versioned extensions.
-- **[Claude Code](docs/claude-code.md)**: global settings, instructions, commands, agents, skills, plugins.
-- **[Cursor](docs/cursor.md)**: MCP, global rules, editor settings/keybindings/snippets/extensions shared with VS Code.
-
-### AI-assisted tooling
-
-Claude Code, VS Code and Cursor share one source of truth instead of
-duplicating config. See **[AI-assisted tooling](docs/ai-shared.md)** and
-**[Local-only extras](docs/local-overrides.md)**, the `~/.zsh_env`-style
-overlay for anything machine- or work-specific.
-
-### Terminal
-
-- Kitty configuration, Dracula color scheme.
-
-### Multiplexer
-
-- tmux configuration (modular), clipboard integration.
-
-### CLI tools
-- fzf integration, custom helper scripts.
-- **[Go tooling](docs/go-tooling.md)**: gopls/dlv/golangci-lint, versioned like Ruby's default-gems.
-
----
-
-## Repository structure
-
-```
-ai/              → all AI assistant config
-  AGENTS.md      → shared instructions (imported by claude/CLAUDE.md via @)
-  mcp/           → servers.json, shared MCP server config
-  claude/        → Claude Code global configuration
-  cursor/        → Cursor global configuration (mcp.json, rules)
-bin/             → executable helper scripts
-  claude/        → Claude Code helper scripts
-  cursor/        → Cursor helper scripts
-  go/            → Go tooling helper scripts
-  vscode/        → VS Code helper scripts
-config/          → XDG-compliant configs (nvim, kitty, vscode)
-tmux/            → tmux configuration (modular)
-snippets/        → custom snippets
-default-go-tools → versioned list of go install targets (gopls, dlv, golangci-lint)
-.github/         → this README + docs/
-```
+All themes use Dracula: kitty, tmux, herdr and Neovim.
 
 ---
 
@@ -73,7 +54,37 @@ default-go-tools → versioned list of go install targets (gopls, dlv, golangci-
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/KauanCarvalho/.dotfiles/main/bin/setup.sh)"
 ```
 
-Safe to run multiple times. Full details, requirements and cleanup: see **[Installation](docs/installation.md)**.
+See [Installation](docs/installation.md) for what gets linked, requirements and
+the manual steps after setup.
+
+---
+
+## Repository structure
+
+```
+.github/           README and docs/
+ai/                AI assistant config
+  AGENTS.md        shared instructions for every AI tool
+  claude/          Claude Code (settings, CLAUDE.md, agents, commands, skills, plugins)
+  cursor/          Cursor (mcp.json, rules)
+  mcp/servers.json shared MCP servers
+bin/               helper scripts
+  setup.sh         links everything into $HOME
+  claude/          plugins and MCP install/sync
+  cursor/          extension install
+  vscode/          extension install/sync
+  go/              Go tools install
+  fzf/snippet.sh   snippet picker
+config/            linked into ~/.config (kitty, nvim, vscode)
+herdr/             herdr config.toml
+tmux/              tmux.conf and modules (colorscheme, snippets)
+snippets/          *.snip files for the snippet picker
+zshrc, aliases     shell
+gemrc, default-gems, solargraph.yml   Ruby
+default-go-tools   Go tools list
+asdfrc             asdf
+gitignore, gitattributes   global git config
+```
 
 ---
 
@@ -81,29 +92,19 @@ Safe to run multiple times. Full details, requirements and cleanup: see **[Insta
 
 | Doc | Scope |
 |---|---|
-| [Installation](docs/installation.md) | Setup script, requirements, cleanup |
-| [VS Code](docs/vscode.md) | Config, extensions, MCP |
+| [Installation](docs/installation.md) | Setup flow, linked paths, requirements, manual steps, cleanup |
+| [Keys](docs/keys.md) | herdr, tmux and copy shortcuts in one place |
+| [Terminal](docs/terminal.md) | kitty, zsh startup, tmux, clipboard, snippets |
+| [herdr](docs/herdr.md) | Install, layout with tmux, agents, CLI |
 | [Claude Code](docs/claude-code.md) | Config, plugins, MCP |
+| [AI shared](docs/ai-shared.md) | Shared `AGENTS.md` and MCP servers across tools |
 | [Cursor](docs/cursor.md) | MCP, rules, editor settings, extensions |
-| [AI-assisted tooling](docs/ai-shared.md) | Shared `AGENTS.md` and MCP servers across tools |
-| [Local-only extras](docs/local-overrides.md) | Machine/work-specific overrides that never enter the repo |
-| [Go tooling](docs/go-tooling.md) | gopls/dlv/golangci-lint install and VS Code/Cursor settings |
-
----
-
-## Notes
-
-- Clipboard integration is handled via tmux.
-- VS Code forks (VSCodium, Antigravity Editor) use their own config paths and are
-  intentionally not coupled to this setup. Cursor is the exception: it reuses
-  `config/vscode` for editor settings, keybindings, snippets and extensions.
-- Claude Code runtime data (`sessions/`, `cache/`, `history.jsonl`, etc.) is
-  intentionally not synced. Only portable configuration is versioned.
-- This repository reflects my personal workflow and evolves over time.
-- Changes are added only when they provide clear, long-term value.
+| [VS Code](docs/vscode.md) | Config, extensions, MCP |
+| [Go tooling](docs/go-tooling.md) | gopls, dlv, golangci-lint |
+| [Local-only extras](docs/local-overrides.md) | Machine and work overrides that never enter the repo |
 
 ---
 
 ## License
 
-MIT
+[GPL-3.0](../LICENSE)

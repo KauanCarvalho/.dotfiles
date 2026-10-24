@@ -103,8 +103,14 @@ fi
 fpath+=($HOME/.zsh/pure)
 fpath+=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions)
 
-# TMUX session.
-[[ -z "$TMUX" ]] && tmux new-session -A -s main
+# Multiplexer: herdr on top, tmux runs inside a herdr pane on demand.
+if [[ -z "$TMUX" && -z "$HERDR_ENV" ]]; then
+  if command -v herdr >/dev/null; then
+    herdr
+  else
+    tmux new-session -A -s main
+  fi
+fi
 
 # Enable the famous zsh tab-completion system and the prompt may seem quite boring however,
 # but we can fix it easily in several steps. First, we need to initialize advanced prompt support.

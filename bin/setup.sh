@@ -53,12 +53,7 @@ install_config() {
     return
   fi
 
-  if [ -e "$target" ] || [ -L "$target" ]; then
-    backup "$target"
-  fi
-
-  link "$source" "$target"
-  echo "Installed $name"
+  link_dir_item "$source" "$target"
 }
 
 install_configs() {
@@ -79,12 +74,7 @@ install_home_dotfile() {
     return
   fi
 
-  if [ -e "$target" ] || [ -L "$target" ]; then
-    backup "$target"
-  fi
-
-  link "$source" "$target"
-  echo "Installed .$name"
+  link_dir_item "$source" "$target"
 }
 
 install_home_dotfiles() {
@@ -113,12 +103,20 @@ install_tmux() {
     return
   fi
 
-  if [ -e "$target" ] || [ -L "$target" ]; then
-    backup "$target"
+  link_dir_item "$source" "$target"
+}
+
+install_herdr() {
+  local source="$DOTFILES_DIR/herdr/config.toml"
+  local target="$HOME/.config/herdr/config.toml"
+
+  if [ ! -e "$source" ]; then
+    echo "Skipping herdr (not found)"
+    return
   fi
 
-  link "$source" "$target"
-  echo "Installed tmux"
+  mkdir -p "$(dirname "$target")"
+  link_dir_item "$source" "$target"
 }
 
 install_claude() {
@@ -230,13 +228,8 @@ install_vscode() {
     return
   fi
 
-  if [ -e "$target" ] || [ -L "$target" ]; then
-    backup "$target"
-  fi
-
   mkdir -p "$(dirname "$target")"
-  link "$source" "$target"
-  echo "Installed VS Code"
+  link_dir_item "$source" "$target"
 }
 
 clone_dotfiles() {
@@ -252,6 +245,7 @@ main() {
   install_home_dotfiles
   install_configs
   install_tmux
+  install_herdr
   install_vscode
   install_cursor
   install_claude

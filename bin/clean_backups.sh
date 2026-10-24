@@ -2,26 +2,58 @@
 
 set -euo pipefail
 
+PATTERN='*_backup_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]'
+
+SEARCH_DIRS=(
+  "$HOME"
+  "$HOME/.config"
+  "$HOME/.config/Code"
+  "$HOME/.config/Cursor/User"
+  "$HOME/.config/Cursor/User/snippets"
+  "$HOME/.config/herdr"
+  "$HOME/.claude"
+  "$HOME/.claude/commands"
+  "$HOME/.claude/agents"
+  "$HOME/.claude/skills"
+  "$HOME/.cursor"
+  "$HOME/.cursor/commands"
+  "$HOME/.cursor/agents"
+  "$HOME/.cursor/skills"
+  "$HOME/.cursor/rules"
+)
+
+find_backups() {
+  local dir
+  for dir in "${SEARCH_DIRS[@]}"; do
+    [ -d "$dir" ] || continue
+    find "$dir" -mindepth 1 -maxdepth 1 -name "$PATTERN" "$@" -print0
+  done
+}
+
 cleanup_backups() {
-  local backups
+  local links=() real=()
 
-  backups=$(find "$HOME" \
-    -type d -name "*_backup_*" \
-    -o -type f -name "*_backup_*" 2>/dev/null)
+  mapfile -d '' links < <(find_backups -type l)
+  mapfile -d '' real < <(find_backups ! -type l)
 
-  if [ -z "$backups" ]; then
-    echo "No backups found."
+  echo "Symlink backups (no content):  ${#links[@]}"
+  echo "Real file backups:             ${#real[@]}"
+
+  if [ "${#real[@]}" -gt 0 ]; then
+    echo
+    echo "Review and remove these manually:"
+    printf '  %s\n' "${real[@]}"
+  fi
+
+  if [ "${#links[@]}" -eq 0 ]; then
     return 0
   fi
 
-  echo "Backups found:"
-  echo "$backups"
   echo
-
-  read -r -p "Remove ALL backups listed above? [y/N] " confirm
+  read -r -p "Remove the ${#links[@]} symlink backups? [y/N] " confirm
   if [ "$confirm" = "y" ]; then
-    rm -rf $backups
-    echo "Backups removed."
+    rm -f -- "${links[@]}"
+    echo "Symlink backups removed."
   else
     echo "Aborted."
   fi

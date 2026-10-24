@@ -3,6 +3,21 @@
 All AI assistant config lives under `ai/`. Claude Code, VS Code and Cursor
 read from the same source instead of duplicating config per tool.
 
+```mermaid
+flowchart LR
+    agents[ai/AGENTS.md] -->|"@ import"| claudemd[ai/claude/CLAUDE.md]
+    agents -->|pointer rule| rule[ai/cursor/rules/agents.mdc]
+    claudemd --> cc[Claude Code]
+    rule --> cur[Cursor]
+
+    servers[ai/mcp/servers.json] -->|symlink| vsmcp[config/vscode/mcp.json]
+    servers -->|symlink| curmcp[ai/cursor/mcp.json]
+    servers -->|bin/claude/install-mcp.sh| cc
+    local[~/.claude/mcp.local.json] -->|bin/claude/install-mcp.sh| cc
+    vsmcp --> vs[VS Code]
+    curmcp --> cur
+```
+
 ## Instructions: `ai/AGENTS.md`
 
 General instructions live in one file. `ai/claude/CLAUDE.md` contains a
