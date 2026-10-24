@@ -43,7 +43,7 @@ Safe to run multiple times. For each target:
 
 | Source | Target | Mode |
 |---|---|---|
-| `zshrc`, `aliases`, `asdfrc`, `default-gems`, `gemrc`, `gitattributes`, `gitignore`, `solargraph.yml` | `~/.<name>` | file |
+| `zshrc`, `aliases`, `asdfrc`, `default-gems`, `gemrc`, `gitattributes`, `gitconfig`, `gitignore`, `solargraph.yml` | `~/.<name>` | file |
 | `config/<name>` (kitty, nvim, vscode) | `~/.config/<name>` | whole dir |
 | `tmux/tmux.conf` | `~/.tmux.conf` | file |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` | file |
@@ -55,16 +55,44 @@ Per item means the target directory is real and each file inside is a
 symlink, so local extras can sit next to shared ones. See
 [Local-only extras](local-overrides.md).
 
+### Git identity
+
+`gitconfig` sets the global ignore and attributes files and includes
+`~/.gitconfig.local`, which holds `user.name`, `user.email` and anything
+machine specific. On first run, an existing real `~/.gitconfig` is moved to
+`~/.gitconfig.local` before linking.
+
 ---
 
 ## Requirements
 
-- Debian-based Linux (Debian, Ubuntu, antiX)
-- `git`, `zsh`, `kitty`, `neovim`, `tmux`
-- `herdr`, see [herdr](herdr.md#install)
+Debian-based Linux (Debian, Ubuntu, antiX).
+
+```bash
+bin/install-packages.sh
+```
+
+Installs the missing commands with apt, then herdr with its official
+installer. Commands already on `PATH` are skipped.
+
+| Command | apt package | Used by |
+|---|---|---|
+| `git`, `zsh`, `curl` | same name | everything |
+| `tmux` | `tmux` | multiplexer |
+| `nvim` | `neovim` | editor |
+| `kitty` | `kitty` | terminal |
+| `fzf` | `fzf` | snippet picker, tmux-fzf |
+| `xclip` | `xclip` | tmux clipboard |
+| `jq` | `jq` | statusline, `install-mcp.sh`, `:FormatJSON` |
+| `rg` | `ripgrep` | telescope live grep |
+| `make` | `make` | telescope-fzf-native build |
+| `herdr` | none, official installer | multiplexer |
+
+Not covered by the script:
+
 - `claude`
-- `fzf`, `xclip`, `fd`, `bat`
-- `asdf` for Ruby and Go versions
+- `asdf`, for Ruby and Go. `tmuxinator` comes from `default-gems`.
+- JetBrainsMono Nerd Font, used by kitty.
 
 zsh plugins (pure, autosuggestions, syntax highlighting, completions) and tmux
 TPM are cloned by `zshrc` on first start.

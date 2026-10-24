@@ -70,6 +70,7 @@ ai/                AI assistant config
   mcp/servers.json shared MCP servers
 bin/               helper scripts
   setup.sh         links everything into $HOME
+  install-packages.sh  apt packages and herdr
   claude/          plugins and MCP install/sync
   cursor/          extension install
   vscode/          extension install/sync
@@ -83,7 +84,7 @@ zshrc, aliases     shell
 gemrc, default-gems, solargraph.yml   Ruby
 default-go-tools   Go tools list
 asdfrc             asdf
-gitignore, gitattributes   global git config
+gitconfig, gitignore, gitattributes   global git config
 ```
 
 ---

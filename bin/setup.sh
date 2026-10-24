@@ -84,14 +84,27 @@ install_home_dotfiles() {
     default-gems
     gemrc
     gitattributes
+    gitconfig
     gitignore
     solargraph.yml
     zshrc
   )
 
+  migrate_gitconfig
+
   for file in "${dotfiles[@]}"; do
     install_home_dotfile "$file"
   done
+}
+
+migrate_gitconfig() {
+  local target="$HOME/.gitconfig"
+  local local_file="$HOME/.gitconfig.local"
+
+  if [ -f "$target" ] && [ ! -L "$target" ] && [ ! -e "$local_file" ]; then
+    mv "$target" "$local_file"
+    echo "Moved .gitconfig to .gitconfig.local"
+  fi
 }
 
 install_tmux() {

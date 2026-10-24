@@ -1,0 +1,6 @@
+[core]
+	excludesfile = ~/.gitignore
+	attributesfile = ~/.gitattributes
+
+[include]
+	path = ~/.gitconfig.local

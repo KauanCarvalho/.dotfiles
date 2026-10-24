@@ -6,6 +6,7 @@ or work-specific content that shouldn't be shared or shouldn't be public.
 
 | Extra | Where it lives | Picked up by |
 |---|---|---|
+| Git identity and machine git config | `~/.gitconfig.local` | `gitconfig` include |
 | Local command/agent | `~/.claude/commands/*.md`, `~/.claude/agents/*.md` | Claude Code, automatically |
 | Local skill | `~/.claude/skills/<name>/` | Claude Code, automatically |
 | Local plugin/marketplace | `~/.claude/plugins.local.txt`, `~/.claude/marketplaces.local.txt` | `bin/claude/install-plugins.sh` |

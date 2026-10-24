@@ -48,3 +48,6 @@ __pycache__/
 
 # Backup files
 *_backup_*
+
+# Claude Code local settings
+.claude/settings.local.json

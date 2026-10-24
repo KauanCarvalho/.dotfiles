@@ -15,9 +15,9 @@ herdr integration install claude
 - `bin/setup.sh` links `herdr/config.toml` to `~/.config/herdr/config.toml`.
   Only the file is linked, since herdr writes sockets, logs and sessions to
   `~/.config/herdr`.
-- The integration writes `~/.claude/hooks/herdr-agent-state.sh` and adds a
-  `SessionStart` hook to `ai/claude/settings.json`. Run it on each machine,
-  since the hook script is not in the repo.
+- The integration writes `~/.claude/hooks/herdr-agent-state.sh`. Run it on
+  each machine, since the script is not in the repo. The `SessionStart` hook
+  in `ai/claude/settings.json` skips silently when the script is missing.
 
 ## Layout
 
