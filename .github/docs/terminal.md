@@ -38,7 +38,7 @@ Keys: see [Keys](keys.md#tmux).
 
 ### Clipboard
 
-`copy-command` is `xclip`, or `clip.exe` on WSL. It covers `y`, mouse drag
+`copy-command` is `xclip` on Linux, `clip.exe` on WSL and `pbcopy` on macOS. It covers `y`, mouse drag
 and double click. See [Keys](keys.md#copying).
 
 ## Snippets
