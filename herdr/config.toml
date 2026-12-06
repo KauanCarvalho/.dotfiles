@@ -10,3 +10,9 @@ show_agent_labels_on_pane_borders = true
 
 [ui.toast]
 delivery = "herdr"
+
+[theme.custom]
+panel_bg      = "reset"
+sidebar_bg    = "#000000"
+active_row_bg = "#121218"
+selection_bg  = "#44475a"

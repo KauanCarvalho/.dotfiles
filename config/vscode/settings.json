@@ -46,6 +46,37 @@
     "editor.insertSpaces": true,
     "editor.formatOnSave": true
   },
+  "workbench.colorTheme": "Dracula Theme",
+  "workbench.colorCustomizations": {
+    "[Dracula Theme]": {
+      "editor.background": "#000000",
+      "editorGutter.background": "#000000",
+      "sideBar.background": "#000000",
+      "sideBarSectionHeader.background": "#000000",
+      "activityBar.background": "#000000",
+      "panel.background": "#000000",
+      "terminal.background": "#000000",
+      "titleBar.activeBackground": "#000000",
+      "titleBar.inactiveBackground": "#000000",
+      "statusBar.background": "#000000",
+      "statusBar.noFolderBackground": "#000000",
+      "tab.activeBackground": "#000000",
+      "tab.inactiveBackground": "#000000",
+      "editorGroupHeader.tabsBackground": "#000000",
+      "editorGroupHeader.noTabsBackground": "#000000",
+      "breadcrumb.background": "#000000",
+      "editorWidget.background": "#121218",
+      "editorSuggestWidget.background": "#121218",
+      "editorHoverWidget.background": "#121218",
+      "quickInput.background": "#121218",
+      "dropdown.background": "#121218",
+      "input.background": "#121218",
+      "menu.background": "#121218",
+      "peekViewEditor.background": "#121218",
+      "peekViewResult.background": "#121218",
+      "notifications.background": "#121218"
+    }
+  },
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true
 }

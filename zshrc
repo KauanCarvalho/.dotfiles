@@ -5,6 +5,14 @@ stty -ixon
 export EDITOR=nvim
 export XMODIFIERS=@im=ibus
 
+# fzf dracula amoled palette.
+export FZF_DEFAULT_OPTS="\
+--color=fg:#f8f8f2,bg:#000000,hl:#bd93f9 \
+--color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9 \
+--color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6 \
+--color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4 \
+--color=border:#6272a4,preview-bg:#000000"
+
 # Assume that the terminal displays combining characters correctly.
 # Specifically, if a base alphanumeric character is followed by one or more zero-width punctuation characters,
 # assume that the zero-width characters will be displayed as modifications to the base character within the same width.
