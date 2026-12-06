@@ -46,7 +46,6 @@
     "editor.insertSpaces": true,
     "editor.formatOnSave": true
   },
-  "workbench.colorTheme": "Dracula Theme",
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true
 }

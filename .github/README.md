@@ -1,7 +1,7 @@
 # Dotfiles
 
 Personal dotfiles for a keyboard-driven, terminal-first workflow on Debian-based
-Linux. One repo keeps the home and work machines on the same setup.
+Linux and macOS. One repo keeps the home and work machines on the same setup.
 
 Everything here is public. Secrets and work-specific config live outside the
 repo, see [Local-only extras](docs/local-overrides.md).
@@ -70,7 +70,7 @@ ai/                AI assistant config
   mcp/servers.json shared MCP servers
 bin/               helper scripts
   setup.sh         links everything into $HOME
-  install-packages.sh  apt packages and herdr
+  install-packages.sh  apt or brew packages and herdr
   claude/          plugins and MCP install/sync
   cursor/          extension install
   vscode/          extension install/sync

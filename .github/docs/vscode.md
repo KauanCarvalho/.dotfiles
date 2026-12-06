@@ -1,8 +1,9 @@
 # VS Code
 
 VS Code configuration is stored in `config/vscode` and linked item by item
-into `~/.config/Code/User`: `settings.json`, `keybindings.json`, `mcp.json`
-and each file in `snippets/`. `~/.config/Code/User` is a real directory, so
+into the VS Code User dir: `settings.json`, `keybindings.json`, `mcp.json`
+and each file in `snippets/`. The User dir is `~/.config/Code/User` on Linux
+and `~/Library/Application Support/Code/User` on macOS. It is a real directory, so
 VS Code state (`History/`, `workspaceStorage/`, `globalStorage/`) stays out
 of the repo.
 

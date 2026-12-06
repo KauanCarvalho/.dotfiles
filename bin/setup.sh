@@ -7,6 +7,16 @@ DOTFILES_DIR="$HOME/.dotfiles"
 CONFIG_SRC="$DOTFILES_DIR/config"
 CONFIG_DST="$HOME/.config"
 
+# VS Code and Cursor keep their User dir under ~/Library on macOS.
+editor_user_dir() {
+  local app="$1"
+
+  case "$(uname -s)" in
+    Darwin) echo "$HOME/Library/Application Support/$app/User" ;;
+    *) echo "$HOME/.config/$app/User" ;;
+  esac
+}
+
 timestamp() {
   date +%Y%m%d_%H%M%S
 }
@@ -215,7 +225,7 @@ install_cursor_editor() {
     return
   fi
 
-  link_editor_config "$HOME/.config/Cursor/User" settings.json keybindings.json
+  link_editor_config "$(editor_user_dir Cursor)" settings.json keybindings.json
 }
 
 link_editor_config() {
@@ -242,7 +252,8 @@ link_editor_config() {
 
 install_vscode() {
   local source="$CONFIG_SRC/vscode"
-  local target="$HOME/.config/Code/User"
+  local target
+  target="$(editor_user_dir Code)"
 
   if [ ! -d "$source" ]; then
     echo "Skipping VS Code (not found)"

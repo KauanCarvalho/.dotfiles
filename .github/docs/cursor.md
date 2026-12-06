@@ -3,8 +3,8 @@
 Cursor has two config surfaces. Agent/MCP config lives in `ai/cursor/` and is
 linked item-by-item into `~/.cursor/`. Editor settings reuse
 [VS Code](vscode.md) (`config/vscode`) and are linked into
-`~/.config/Cursor/User`, not the whole `~/.config/Cursor` directory (which
-also holds cache and UI state).
+`~/.config/Cursor/User` (`~/Library/Application Support/Cursor/User` on
+macOS), not the whole Cursor directory (which also holds cache and UI state).
 
 ## What is synced
 

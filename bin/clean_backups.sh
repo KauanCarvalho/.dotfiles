@@ -8,8 +8,14 @@ SEARCH_DIRS=(
   "$HOME"
   "$HOME/.config"
   "$HOME/.config/Code"
+  "$HOME/.config/Code/User"
+  "$HOME/.config/Code/User/snippets"
   "$HOME/.config/Cursor/User"
   "$HOME/.config/Cursor/User/snippets"
+  "$HOME/Library/Application Support/Code/User"
+  "$HOME/Library/Application Support/Code/User/snippets"
+  "$HOME/Library/Application Support/Cursor/User"
+  "$HOME/Library/Application Support/Cursor/User/snippets"
   "$HOME/.config/herdr"
   "$HOME/.claude"
   "$HOME/.claude/commands"
@@ -33,8 +39,11 @@ find_backups() {
 cleanup_backups() {
   local links=() real=()
 
-  mapfile -d '' links < <(find_backups -type l)
-  mapfile -d '' real < <(find_backups ! -type l)
+  local path
+
+  # while-read instead of mapfile: macOS ships bash 3.2.
+  while IFS= read -r -d '' path; do links+=("$path"); done < <(find_backups -type l)
+  while IFS= read -r -d '' path; do real+=("$path"); done < <(find_backups ! -type l)
 
   echo "Symlink backups (no content):  ${#links[@]}"
   echo "Real file backups:             ${#real[@]}"

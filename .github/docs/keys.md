@@ -166,7 +166,7 @@ scroll up.
 Paste with `Ctrl+Shift+V`.
 
 herdr does not forward OSC 52 from panes, so tmux copies through
-`copy-command` (`xclip`, or `clip.exe` on WSL) instead of `set-clipboard`.
+`copy-command` (`xclip`, `clip.exe` on WSL, `pbcopy` on macOS) instead of `set-clipboard`.
 
 ---
 

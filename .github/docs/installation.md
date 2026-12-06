@@ -47,9 +47,16 @@ Safe to run multiple times. For each target:
 | `config/<name>` (kitty, nvim) | `~/.config/<name>` | whole dir |
 | `tmux/tmux.conf` | `~/.tmux.conf` | file |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` | file |
-| `config/vscode` settings, keybindings, mcp, snippets | `~/.config/Code/User/` | per item |
-| `ai/cursor/*`, `config/vscode` settings, keybindings, snippets | `~/.cursor/`, `~/.config/Cursor/User/` | per item |
+| `config/vscode` settings, keybindings, mcp, snippets | VS Code User dir (see below) | per item |
+| `ai/cursor/*`, `config/vscode` settings, keybindings, snippets | `~/.cursor/`, Cursor User dir (see below) | per item |
 | `ai/claude/settings.json`, `CLAUDE.md`, `statusline-command.sh`, `commands/`, `agents/`, `skills/` | `~/.claude/` | per item |
+
+Editor User dirs:
+
+| OS | VS Code | Cursor |
+|---|---|---|
+| Linux | `~/.config/Code/User` | `~/.config/Cursor/User` |
+| macOS | `~/Library/Application Support/Code/User` | `~/Library/Application Support/Cursor/User` |
 
 Per item means the target directory is real and each file inside is a
 symlink, so local extras can sit next to shared ones. See
@@ -66,33 +73,37 @@ machine specific. On first run, an existing real `~/.gitconfig` is moved to
 
 ## Requirements
 
-Debian-based Linux (Debian, Ubuntu, antiX).
+Debian-based Linux (Debian, Ubuntu, antiX) or macOS.
 
 ```bash
 bin/install-packages.sh
 ```
 
-Installs the missing commands with apt, then herdr with its official
-installer. Commands already on `PATH` are skipped.
+Installs the missing commands with apt on Linux or Homebrew on macOS, then
+herdr with its official installer. Commands already on `PATH` are skipped.
+On macOS, Homebrew must already be installed.
 
-| Command | apt package | Used by |
-|---|---|---|
-| `git`, `zsh`, `curl` | same name | everything |
-| `tmux` | `tmux` | multiplexer |
-| `nvim` | `neovim` | editor |
-| `kitty` | `kitty` | terminal |
-| `fzf` | `fzf` | snippet picker, tmux-fzf |
-| `xclip` | `xclip` | tmux clipboard |
-| `jq` | `jq` | statusline, `install-mcp.sh`, `:FormatJSON` |
-| `rg` | `ripgrep` | telescope live grep |
-| `make` | `make` | telescope-fzf-native build |
-| `herdr` | none, official installer | multiplexer |
+| Command | apt package | brew | Used by |
+|---|---|---|---|
+| `git`, `zsh`, `curl` | same name | system | everything |
+| `tmux` | `tmux` | `tmux` | multiplexer |
+| `nvim` | `neovim` | `neovim` | editor |
+| `kitty` | `kitty` | cask `kitty` | terminal |
+| `fzf` | `fzf` | `fzf` | snippet picker, tmux-fzf |
+| `xclip` / `pbcopy` | `xclip` | system | tmux clipboard |
+| `jq` | `jq` | `jq` | statusline, `install-mcp.sh`, `:FormatJSON` |
+| `rg` | `ripgrep` | `ripgrep` | telescope live grep |
+| `make` | `make` | Xcode CLT | telescope-fzf-native build |
+| `herdr` | official installer | official installer | multiplexer |
+
+On macOS the JetBrainsMono Nerd Font is installed as the cask
+`font-jetbrains-mono-nerd-font`.
 
 Not covered by the script:
 
 - `claude`
 - `asdf`, for Ruby and Go. `tmuxinator` comes from `default-gems`.
-- JetBrainsMono Nerd Font, used by kitty.
+- JetBrainsMono Nerd Font on Linux, used by kitty.
 
 zsh plugins (pure, autosuggestions, syntax highlighting, completions) and tmux
 TPM are cloned by `zshrc` on first start.
